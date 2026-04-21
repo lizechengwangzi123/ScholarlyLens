@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Scholarly Lens Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#87cffd",
+                    "background": "#0b0e11",
+                    "surface": "#161c20",
+                    "on-surface": "#ecf1f6"
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { font-family: 'Inter', sans-serif; height: 100vh; overflow: hidden; display: flex; flex-direction: column; background: #0b0e11; color: #ecf1f6; margin: 0; }
+    .font-manrope { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    
+    /* Layout Structure - Non-overlapping */
+    .app-header { height: 64px; border-bottom: 1px solid #1e293b; background: #0f172a; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; flex-shrink: 0; position: relative; z-index: 50; }
+    .app-body { display: flex; flex: 1; overflow: hidden; position: relative; }
+    .app-sidebar { width: 260px; border-right: 1px solid #1e293b; background: #06080a; display: flex; flex-direction: column; flex-shrink: 0; z-index: 40; }
+    .app-content { flex: 1; overflow-y: auto; padding: 2rem; position: relative; z-index: 30; }
+
+    /* Ultra-Aggressive Interactive Elements Fix */
+    button, select, input, .sidebar-item, [onclick] { 
+        cursor: pointer !important; 
+        pointer-events: auto !important;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+    
+    /* Immediate Feedback - Physical 'Press' */
+    button:active, .sidebar-item:active, [onclick]:active {
+        transform: scale(0.96);
+    }
+
+    /* Support child elements */
+    button *, .sidebar-item *, [onclick] * {
+        pointer-events: none; /* Let the parent handle the click directly */
+    }
+    
+    .sidebar-item { padding: 0.75rem 1.5rem; display: flex; align-items: center; color: #94a3b8; border-left: 4px solid transparent; }
+    .sidebar-item:hover { background: #1e293b; color: #87cffd; }
+    .sidebar-active { background: #1e293b; color: #87cffd; border-left-color: #87cffd; }
+    
+    .view-pane { display: none; }
+    .view-active { display: block; }
+</style>
+</head>
+<body class="bg-background text-on-surface">
+
+<div id="global-overlay" style="display: none;" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[999] flex items-center justify-center flex-col gap-4">
+    <div class="h-12 w-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+    <div class="text-white font-manrope font-bold text-lg tracking-wide">Processing Request...</div>
+</div>
+
+<header class="app-header">
+    <div class="flex items-center gap-8">
+        <span class="text-xl font-bold tracking-tighter text-sky-200 font-manrope">The Scholarly Lens</span>
+    </div>
+    <div class="flex items-center gap-4 text-slate-400">
+        <span class="text-[10px] uppercase font-bold tracking-widest bg-slate-800 px-3 py-1 rounded-full border border-slate-700">CAS 2025 DB</span>
+        <button onclick="showView('settings')" class="material-symbols-outlined hover:text-primary">settings</button>
+    </div>
+</header>
+
+<div class="app-body">
+    <aside class="app-sidebar">
+        <div class="p-6">
+            <h2 class="font-manrope font-bold text-sky-100 text-lg">Research Hub</h2>
+            <p class="text-[10px] text-slate-500 uppercase tracking-widest mt-1">Premium Edition</p>
+        </div>
+        <nav class="mt-4 space-y-1">
+            <div onclick="showView('search')" id="nav-search" class="sidebar-item sidebar-active">
+                <span class="material-symbols-outlined mr-3 text-sm">auto_awesome</span>
+                <span class="text-sm font-medium">Automation</span>
+            </div>
+            <div onclick="showView('collections')" id="nav-collections" class="sidebar-item">
+                <span class="material-symbols-outlined mr-3 text-sm">folder_special</span>
+                <span class="text-sm font-medium">Collections</span>
+            </div>
+            <div onclick="showView('history')" id="nav-history" class="sidebar-item">
+                <span class="material-symbols-outlined mr-3 text-sm">history</span>
+                <span class="text-sm font-medium">History</span>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="app-content">
+        <!-- SEARCH -->
+        <section id="view-search" class="view-pane view-active space-y-10">
+            <div class="text-center space-y-2">
+                <h1 class="text-4xl font-manrope font-extrabold tracking-tight text-white">Literature Automation</h1>
+                <p class="text-slate-500 italic text-sm">Targeting high-precision academic knowledge via OpenAlex</p>
+            </div>
+
+            <div class="bg-slate-900/50 rounded-2xl p-8 border border-slate-800 shadow-2xl">
+                <div class="flex flex-col md:flex-row gap-4 items-end">
+                    <div class="flex-1 space-y-2 w-full">
+                        <label class="text-[10px] font-bold uppercase text-primary ml-1">Research Topic</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">search</span>
+                            <input id="topicInput" class="w-full bg-slate-950 border-slate-800 rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-primary/40" placeholder="Enter keywords..." type="text"/>
+                        </div>
+                    </div>
+                    <button onclick="runSearch()" id="runBtn" class="bg-primary text-slate-950 font-bold px-10 py-4 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all">RUN AUTOMATION</button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mt-8 pt-8 border-t border-slate-800">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-500 uppercase">Quartile</label>
+                        <select id="quartileSelect" class="w-full bg-transparent border-none text-sm text-primary p-0">
+                            <option value="Q1 Only">Q1 Only</option>
+                            <option value="Q1 & Q2" selected>Q1 & Q2</option>
+                            <option value="All">All Tiers</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-500 uppercase">Year Range</label>
+                        <div class="flex items-center gap-2 mt-1">
+                            <input id="startYearInput" type="number" class="w-16 bg-slate-950 border-slate-800 rounded px-2 py-1 text-xs text-primary" placeholder="Start" value="2020"/>
+                            <span class="text-slate-600">-</span>
+                            <input id="endYearInput" type="number" class="w-16 bg-slate-950 border-slate-800 rounded px-2 py-1 text-xs text-primary" placeholder="End" value="2025"/>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-500 uppercase">Max Results (Max 100)</label>
+                        <input id="maxPapersInput" type="number" min="1" max="100" class="w-full bg-slate-950 border-slate-800 rounded mt-1 px-3 py-1 text-xs text-primary" value="30"/>
+                    </div>
+                    <div class="text-right pt-4"><span class="text-[10px] text-slate-600 uppercase font-bold">OpenAlex API Stable</span></div>
+                </div>
+            </div>
+
+            <div class="space-y-4 pb-20">
+                <div class="flex justify-between items-center px-2">
+                    <div class="flex items-center gap-2">
+                        <div id="loading" class="hidden h-3 w-3 bg-primary rounded-full animate-ping"></div>
+                        <span id="status" class="text-sm text-slate-500 italic">Ready</span>
+                    </div>
+                    <button onclick="saveSelected()" class="text-xs text-primary hover:text-white transition-all">+ Save to Collections</button>
+                </div>
+                <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-800/50 text-[10px] text-slate-500 uppercase">
+                            <tr><th class="p-6 w-10"></th><th class="p-6">Title</th><th class="p-6">Author</th><th class="p-6">Journal</th><th class="p-6 text-right">Rank</th></tr>
+                        </thead>
+                        <tbody id="resultsTable" class="divide-y divide-slate-800 text-sm">
+                            <tr><td colspan="5" class="p-20 text-center text-slate-600 italic">No search performed yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLLECTIONS -->
+        <section id="view-collections" class="view-pane space-y-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold font-manrope">Research Collections</h1>
+                <p class="text-xs text-slate-500 italic">Grouped by search query & time</p>
+            </div>
+            <div id="collectionsList" class="space-y-8"></div>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="view-history" class="view-pane space-y-6">
+            <h1 class="text-2xl font-bold font-manrope">Recent History</h1>
+            <div id="historyList" class="grid gap-3"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="view-settings" class="view-pane space-y-6">
+            <h1 class="text-2xl font-bold font-manrope">System Info</h1>
+            <div class="bg-slate-900/50 p-8 rounded-2xl border border-slate-800 space-y-4">
+                <p class="text-sm text-slate-400">• Engine: <strong>OpenAlex Academic</strong></p>
+                <p class="text-sm text-slate-400">• Journal DB: <strong>中科院 2025 (Latest)</strong></p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    let currentResults = [];
+    let appData = {history:[], collections:[]};
+
+    function showView(id) {
+        document.querySelectorAll('.view-pane').forEach(v => v.classList.remove('view-active'));
+        document.getElementById('view-' + id).classList.add('view-active');
+        document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('sidebar-active'));
+        document.getElementById('nav-' + id)?.classList.add('sidebar-active');
+        refreshData();
+    }
+
+    let currentTopic = "Unknown Topic";
+
+    function showBusy(show = true) {
+        const el = document.getElementById('global-overlay');
+        if (show) el.style.display = 'flex';
+        else el.style.display = 'none';
+    }
+
+    async function refreshData() {
+        try {
+            const r = await fetch('/api/init');
+            if (!r.ok) throw new Error("Server not responding");
+            appData = await r.json();
+            
+            document.getElementById('historyList').innerHTML = appData.history.map(h => `
+                <div onclick="reSearch('${h.q}')" class="p-4 bg-slate-900 border border-slate-800 rounded-xl flex justify-between hover:border-primary transition-all cursor-pointer">
+                    <span class="font-medium text-slate-200">${h.q}</span><span class="text-xs text-slate-500">${h.t}</span>
+                </div>
+            `).join('') || '<p class="text-slate-600 p-10 italic">Empty history.</p>';
+
+            document.getElementById('collectionsList').innerHTML = appData.collections.map((group, gIdx) => `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <div class="flex items-baseline gap-3">
+                            <h3 class="text-lg font-bold text-sky-200 font-manrope cursor-default">${group.name}</h3>
+                            <span class="text-[10px] text-slate-500 font-mono">${group.time || ''}</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="exportGroup(${gIdx})" class="text-[10px] bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded hover:bg-primary hover:text-slate-950 transition-all font-bold">EXPORT .BIB</button>
+                            <button onclick="deleteGroup(${gIdx})" class="text-[10px] bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1 rounded hover:bg-red-500 hover:text-white transition-all font-bold">DELETE</button>
+                        </div>
+                    </div>
+                    <div class="grid gap-2">
+                        ${group.papers.map(p => `
+                            <div class="p-3 bg-slate-900/40 border border-slate-800/50 rounded-lg flex justify-between items-center text-xs">
+                                <div class="truncate pr-4"><span class="text-slate-200 font-semibold">${p.title}</span> <span class="text-slate-500 italic ml-2">${p.author}</span></div>
+                                <div class="flex-shrink-0 bg-slate-800 px-2 py-0.5 rounded text-[9px] font-bold text-slate-400 border border-slate-700">${p.quartile}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('') || '<div class="text-center p-20 bg-slate-900/30 rounded-3xl border-2 border-dashed border-slate-800"><p class="text-slate-600 italic">No collections saved yet.</p></div>';
+        } catch(e) {
+            console.error(e);
+            document.getElementById('status').innerText = 'Connection Error';
+        }
+    }
+
+    async function runSearch() {
+        const topicInput = document.getElementById('topicInput');
+        const topic = topicInput.value.trim();
+        if (!topic) return;
+        
+        showBusy(true);
+        document.getElementById('loading').classList.remove('hidden');
+        document.getElementById('status').innerText = 'Accessing OpenAlex...';
+        document.getElementById('runBtn').disabled = true;
+        document.getElementById('resultsTable').innerHTML = '<tr><td colspan="5" class="p-20 text-center text-slate-500 italic">Searching...</td></tr>';
+
+        try {
+            const r = await fetch('/api/search', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    topic,
+                    max_papers: document.getElementById('maxPapersInput').value,
+                    quartile: document.getElementById('quartileSelect').value,
+                    start_year: document.getElementById('startYearInput').value,
+                    end_year: document.getElementById('endYearInput').value
+                })
+            });
+            
+            const data = await r.json();
+            if (data.error) {
+                document.getElementById('status').innerText = 'Error: ' + data.error;
+                document.getElementById('resultsTable').innerHTML = `<tr><td colspan="5" class="p-20 text-center text-red-400 font-medium">${data.error}</td></tr>`;
+                return;
+            }
+            
+            currentTopic = data.topic || topic;
+            currentResults = data.papers || [];
+            renderTable(currentResults);
+            
+            const countStr = currentResults.length > 0 ? `${currentResults.length} High-Tier Papers Found` : 'No Q1/Q2 Matches Found';
+            document.getElementById('status').innerText = `Search Complete. ${countStr}`;
+            
+            if (currentResults.length === 0 && data.total_found > 0) {
+                document.getElementById('resultsTable').innerHTML = `<tr><td colspan="5" class="p-20 text-center text-slate-500 italic">Found ${data.total_found} papers total, but none matched your Q1/Q2 filter. Try "All Tiers" in settings.</td></tr>`;
+            }
+        } catch(e) { 
+            document.getElementById('status').innerText = 'Network Error: ' + e.message;
+            document.getElementById('resultsTable').innerHTML = `<tr><td colspan="5" class="p-20 text-center text-red-400 font-medium">Network error.</td></tr>`;
+        } finally {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('runBtn').disabled = false;
+            showBusy(false);
+            refreshData();
+        }
+    }
+
+    function renderTable(papers) {
+        const tbody = document.getElementById('resultsTable');
+        if (papers.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="p-20 text-center text-slate-500 italic">No Q1/Q2 matches found.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = papers.map((p, idx) => `
+            <tr>
+                <td class="p-6"><input id="check-${idx}" type="checkbox" checked class="rounded bg-slate-900 border-slate-700 text-primary"/></td>
+                <td class="p-6 font-semibold text-slate-100">${p.title}</td>
+                <td class="p-6 text-slate-400 text-xs">${p.author}</td>
+                <td class="p-6 text-slate-400 italic text-xs">${p.journal}</td>
+                <td class="p-6 text-right"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded">${p.quartile}</span></td>
+            </tr>
+        `).join('');
+    }
+
+    async function saveSelected() {
+        const sel = currentResults.filter((_, idx) => document.getElementById(`check-${idx}`).checked);
+        if (sel.length === 0) return alert("Please select papers first.");
+        
+        showBusy(true);
+        try {
+            const r = await fetch('/api/collect_group', { 
+                method: 'POST', 
+                headers: {'Content-Type': 'application/json'}, 
+                body: JSON.stringify({
+                    name: currentTopic,
+                    papers: sel
+                }) 
+            });
+            if (r.ok) {
+                alert(`Successfully saved ${sel.length} items to a new collection!`);
+                refreshData();
+            }
+        } finally {
+            showBusy(false);
+        }
+    }
+
+    async function exportGroup(idx) {
+        if (!appData || !appData.collections[idx]) return;
+        const group = appData.collections[idx];
+        showBusy(true);
+        try {
+            const r = await fetch('/api/export', { 
+                method: 'POST', 
+                headers: {'Content-Type': 'application/json'}, 
+                body: JSON.stringify({papers: group.papers}) 
+            });
+            if (!r.ok) throw new Error("Server responded with error: " + r.status);
+            const res = await r.json();
+            const fileName = `${group.name.replace(/\s+/g, '_')}_collection.bib`;
+
+            // Native Save Dialog Check
+            if (window.pywebview && window.pywebview.api && window.pywebview.api.save_bib_file) {
+                await window.pywebview.api.save_bib_file(res.bib, fileName);
+            } else {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([res.bib], {type: 'text/plain'})); 
+                a.download = fileName; 
+                a.click();
+            }
+        } catch(e) { 
+            console.error(e);
+            alert("Export Error: Could not generate BibTeX file. The connection might have timed out."); 
+        } finally { 
+            showBusy(false); 
+        }
+    }
+
+    async function deleteGroup(idx) {
+        if (!confirm("Are you sure you want to delete this collection?")) return;
+        showBusy(true);
+        await fetch('/api/delete_collection', { 
+            method: 'POST', 
+            headers: {'Content-Type': 'application/json'}, 
+            body: JSON.stringify({index: idx}) 
+        });
+        showBusy(false);
+        refreshData();
+    }
+
+    function reSearch(q) { document.getElementById('topicInput').value = q; showView('search'); runSearch(); }
+
+    refreshData();
+</script>
+</body>
+</html>

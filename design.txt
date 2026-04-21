@@ -1,0 +1,597 @@
+<!-- Design System -->
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Scholarly Lens - Research Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#e9eff3",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f5faff",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#dee3e8",
+                        "secondary-fixed": "#cbe6fb",
+                        "on-primary-fixed": "#001e2e",
+                        "on-surface": "#161c20",
+                        "on-primary-container": "#b4e0ff",
+                        "surface-container-high": "#e3e9ed",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "primary-fixed-dim": "#87cffd",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#8a5209",
+                        "inverse-on-surface": "#ecf1f6",
+                        "background": "#f5faff",
+                        "on-secondary-fixed-variant": "#314a5a",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#b0cade",
+                        "surface-dim": "#d5dbdf",
+                        "on-tertiary-container": "#ffd1a7",
+                        "outline": "#70787f",
+                        "surface-tint": "#00658e",
+                        "tertiary-fixed": "#ffdcbe",
+                        "on-surface-variant": "#40484e",
+                        "on-tertiary-fixed-variant": "#693c00",
+                        "on-secondary-fixed": "#011e2d",
+                        "tertiary-fixed-dim": "#ffb86f",
+                        "surface-container-highest": "#dee3e8",
+                        "inverse-surface": "#2b3135",
+                        "inverse-primary": "#87cffd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#4e6779",
+                        "outline-variant": "#bfc7cf",
+                        "on-error-container": "#93000a",
+                        "secondary": "#486173",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#cbe6fb",
+                        "tertiary": "#6a3d00",
+                        "surface": "#f5faff",
+                        "primary": "#004d6d",
+                        "on-background": "#161c20",
+                        "surface-container-low": "#eff4f9",
+                        "primary-fixed": "#c7e7ff",
+                        "on-tertiary-fixed": "#2c1600",
+                        "primary-container": "#00668f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/20">
+<header class="fixed top-0 w-full z-50 border-b border-slate-200/50 dark:border-slate-800/50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-8 py-3 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-sky-800 dark:text-sky-200">The Scholarly Lens</span>
+<nav class="hidden md:flex gap-6 font-manrope text-sm tracking-tight">
+<a class="text-sky-700 dark:text-sky-400 border-b-2 border-sky-700 dark:border-sky-400 pb-1" href="#">Library</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors" href="#">Collections</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-300 transition-colors" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-sky-700 transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-500 hover:text-sky-700 transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<img alt="Researcher Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="professional portrait of a researcher in a clean academic setting, soft natural lighting, high-end editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZN-ZJfAL8RbKTihOHzZ2sQgAOxtGL0FUzX9QQMzsifb3kB4RCAi2dFuq67aCiAARs5vKId8sSi4h7Z4eGyIXLezqXBoeT4NPxw_C48vZHOBV4NkNpYZiiwYGDdiWzbWhxPiYQYT9v2HKx2rr-gzTiVwSNV0gFcOdZvrUUCPB48fxWPHZN-WVMC3a0QmaGIXq0GhszUuOvX3PILJUZVixQVyP_w_ePYJMoctEW1HZg3cM3UdKGii3c_hmSfiPXTJa_ZDdll2rv"/>
+</div>
+</div>
+</header>
+<aside class="h-screen w-64 fixed left-0 border-r border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 hidden md:block pt-16">
+<div class="flex flex-col h-full p-4 space-y-6">
+<div class="px-2">
+<h2 class="font-manrope font-bold text-sky-900 dark:text-sky-100 text-lg">Research Hub</h2>
+<p class="text-xs text-slate-500">Digital Curator v1.0</p>
+</div>
+<button class="mx-2 py-2 px-4 bg-gradient-to-r from-primary to-primary-container text-white rounded-xl font-medium shadow-md flex items-center justify-center gap-2 hover:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Project
+            </button>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-400 font-semibold rounded-lg translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm">Recent Searches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">saved_search</span>
+<span class="text-sm">Saved Queries</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="text-sm">Project Alpha</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">folder_special</span>
+<span class="text-sm">Project Beta</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">archive</span>
+<span class="text-sm">Archive</span>
+</a>
+</nav>
+</div>
+</aside>
+<main class="md:ml-64 pt-20 px-8 pb-12">
+<section class="max-w-5xl mx-auto py-12 space-y-8">
+<div class="text-center space-y-2">
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface">Literature Synthesis</h1>
+<p class="text-on-surface-variant max-w-xl mx-auto">Initiate high-precision automated scrapes across indexed academic journals.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/10 space-y-4">
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-outline material-symbols-outlined">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-high border-none rounded-xl text-lg focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline/60" placeholder="Enter Research Topic (e.g., 'Transformer architectures in medical imaging')" type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex-1 min-w-[140px]">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-outline mb-1 px-1">Index</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-sm py-2 focus:ring-1 focus:ring-primary/30">
+<option>SCI/SSCI</option>
+<option>Scopus</option>
+<option>PubMed</option>
+</select>
+</div>
+<div class="flex-1 min-w-[140px]">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-outline mb-1 px-1">Quartile</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-sm py-2 focus:ring-1 focus:ring-primary/30">
+<option>Q1 Only</option>
+<option>Q1 &amp; Q2</option>
+<option>All Quartiles</option>
+</select>
+</div>
+<div class="flex-1 min-w-[140px]">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-outline mb-1 px-1">Max Papers</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-sm py-2 focus:ring-1 focus:ring-primary/30">
+<option>30 (Default)</option>
+<option>50</option>
+<option>100</option>
+</select>
+</div>
+<div class="flex-1 min-w-[140px]">
+<label class="block text-[10px] uppercase tracking-widest font-bold text-outline mb-1 px-1">Year Range</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg text-sm py-2 focus:ring-1 focus:ring-primary/30">
+<option>2020 - 2024</option>
+<option>2015 - 2024</option>
+<option>All Time</option>
+</select>
+</div>
+<div class="pt-5">
+<button class="bg-primary text-white px-8 py-2.5 rounded-lg font-semibold hover:bg-primary-container transition-all flex items-center gap-2 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            Run Automation
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto space-y-6">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-secondary-container/30 px-3 py-1.5 rounded-full border border-secondary-container">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-semibold text-primary">Scraping Scholar...</span>
+</div>
+<span class="text-sm text-outline-variant font-medium">12 papers found</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined">download</span></button>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-2xl overflow-hidden border border-outline-variant/10">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 border-b border-outline-variant/20">
+<th class="py-4 px-6 w-12"><input class="rounded text-primary focus:ring-primary/30 border-outline-variant" type="checkbox"/></th>
+<th class="py-4 px-6 text-[11px] uppercase tracking-widest font-bold text-outline">Title</th>
+<th class="py-4 px-6 text-[11px] uppercase tracking-widest font-bold text-outline">First Author</th>
+<th class="py-4 px-6 text-[11px] uppercase tracking-widest font-bold text-outline">Journal Name</th>
+<th class="py-4 px-6 text-[11px] uppercase tracking-widest font-bold text-outline text-center">Quartile</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="py-4 px-6"><input class="rounded text-primary focus:ring-primary/30 border-outline-variant" type="checkbox"/></td>
+<td class="py-4 px-6">
+<div class="font-semibold text-on-surface text-sm max-w-md">Attention is All You Need: Large Scale Literature Reviews</div>
+</td>
+<td class="py-4 px-6 text-sm text-on-surface-variant font-medium">Vaswani, A.</td>
+<td class="py-4 px-6 text-sm text-on-surface-variant italic">Nature Machine Intelligence</td>
+<td class="py-4 px-6 text-center">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2.5 py-1 rounded-full border border-primary/20">Q1</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="py-4 px-6"><input class="rounded text-primary focus:ring-primary/30 border-outline-variant" type="checkbox"/></td>
+<td class="py-4 px-6">
+<div class="font-semibold text-on-surface text-sm max-w-md">Deep Learning Approaches in Medical Imagery: A Systematic Review</div>
+</td>
+<td class="py-4 px-6 text-sm text-on-surface-variant font-medium">LeCun, Y.</td>
+<td class="py-4 px-6 text-sm text-on-surface-variant italic">The Lancet Digital Health</td>
+<td class="py-4 px-6 text-center">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2.5 py-1 rounded-full border border-primary/20">Q1</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="py-4 px-6"><input class="rounded text-primary focus:ring-primary/30 border-outline-variant" type="checkbox"/></td>
+<td class="py-4 px-6">
+<div class="font-semibold text-on-surface text-sm max-w-md">Quantifying the Impact of AI in Scholarly Research Environments</div>
+</td>
+<td class="py-4 px-6 text-sm text-on-surface-variant font-medium">Bengio, J.</td>
+<td class="py-4 px-6 text-sm text-on-surface-variant italic">IEEE Transactions</td>
+<td class="py-4 px-6 text-center">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2.5 py-1 rounded-full border border-primary/20">Q1</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="max-w-7xl mx-auto mt-8">
+<div class="rounded-xl overflow-hidden border border-outline-variant/10">
+<button class="w-full flex items-center justify-between px-6 py-4 bg-surface-container-high hover:bg-surface-container transition-colors text-left">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline">code</span>
+<span class="text-sm font-semibold text-on-surface">Raw BibTeX Data</span>
+</div>
+<span class="material-symbols-outlined text-outline transition-transform">expand_more</span>
+</button>
+<div class="bg-slate-900 p-6 font-mono text-xs text-slate-300 space-y-4 overflow-x-auto">
+<pre>@article{vaswani2024attention,
+  title={Attention is All You Need: Large Scale Literature Reviews},
+  author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, Lukasz and Polosukhin, Illia},
+  journal={Nature Machine Intelligence},
+  year={2024},
+  publisher={Nature Publishing Group}
+}</pre>
+<div class="pt-4 flex gap-3 border-t border-slate-800">
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-semibold text-white transition-colors">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+                            Copy to Clipboard
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-500 rounded-lg text-xs font-semibold text-white transition-colors">
+<span class="material-symbols-outlined text-[14px]">file_download</span>
+                            Export .bib File
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="md:ml-64 px-8 py-8 border-t border-outline-variant/10 text-center">
+<p class="text-xs text-outline font-medium tracking-wide">© 2024 THE SCHOLARLY LENS • AUTOMATED LITERATURE SYNTHESIS ENGINE</p>
+</footer>
+</body></html>
+
+<!-- Search Dashboard (Light) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Scholarly Lens | Literature Review Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1a1f23",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#232a30",
+                        "error-container": "#440000",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#40484e",
+                        "secondary-fixed": "#cbe6fb",
+                        "on-primary-fixed": "#001e2e",
+                        "on-surface": "#ecf1f6",
+                        "on-primary-container": "#b4e0ff",
+                        "surface-container-high": "#2b3135",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "primary-fixed-dim": "#87cffd",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#8a5209",
+                        "inverse-on-surface": "#161c20",
+                        "background": "#0b0e11",
+                        "on-secondary-fixed-variant": "#314a5a",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#b0cade",
+                        "surface-dim": "#0b0e11",
+                        "on-tertiary-container": "#ffd1a7",
+                        "outline": "#8a9297",
+                        "surface-tint": "#87cffd",
+                        "tertiary-fixed": "#ffdcbe",
+                        "on-surface-variant": "#bfc7cf",
+                        "on-tertiary-fixed-variant": "#693c00",
+                        "on-secondary-fixed": "#011e2d",
+                        "tertiary-fixed-dim": "#ffb86f",
+                        "surface-container-highest": "#363c42",
+                        "inverse-surface": "#ecf1f6",
+                        "inverse-primary": "#00658e",
+                        "surface-container-lowest": "#06080a",
+                        "on-secondary-container": "#cbe6fb",
+                        "outline-variant": "#40484e",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#b0cade",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#374955",
+                        "tertiary": "#ffb86f",
+                        "surface": "#161c20",
+                        "primary": "#87cffd",
+                        "on-background": "#ecf1f6",
+                        "surface-container-low": "#1e2529",
+                        "primary-fixed": "#c7e7ff",
+                        "on-tertiary-fixed": "#2c1600",
+                        "primary-container": "#004d6d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/30 min-h-screen">
+<!-- TopNavBar Execution -->
+<nav class="fixed top-0 w-full z-50 border-b border-slate-800/50 bg-slate-900/80 backdrop-blur-md shadow-none flex justify-between items-center px-8 py-3 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-sky-200 font-manrope">The Scholarly Lens</span>
+<div class="hidden md:flex items-center space-gap-6 gap-6 font-manrope text-sm tracking-tight">
+<a class="text-slate-400 hover:text-sky-300 transition-colors" href="#">Library</a>
+<a class="text-slate-400 hover:text-sky-300 transition-colors" href="#">Collections</a>
+<a class="text-slate-400 hover:text-sky-300 transition-colors" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-sky-300 transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-400 hover:text-sky-300 transition-colors">settings</button>
+<img alt="Researcher Profile" class="w-8 h-8 rounded-full border border-slate-700" data-alt="close-up portrait of a professional academic researcher in a dimly lit office with soft blue computer glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnUfhjV9ZCgMGg-Tgum1HcxRfhZqZdQ_t4snVAS0nD5QDWyEsFK-xb1rq2esq_EdoQfTpWQBYSYrhhg5nytDjRhaB15cb2vizaqhMuhbEtY5j_N7dSJbT0cnfc0xRBL_bOrKKzMV_pF3DhS89soloXVC3FM0sYDastxpvHnjDyy7mrlxfglXhHMeiykoQnybudoJhC_RFhTbZ7MZTLLdmu2ZTuuUL6wnzQTMFIUwu2hdVCoWzrvrbIWUpeQMnnHX3H-19Pufgv"/>
+</div>
+</nav>
+<!-- SideNavBar Execution -->
+<aside class="h-screen w-64 fixed left-0 border-r border-slate-800 bg-slate-950 hidden lg:flex flex-col h-full p-4 space-y-6 pt-20">
+<div class="px-2">
+<h2 class="font-manrope font-bold text-sky-100 text-lg">Research Hub</h2>
+<p class="text-xs text-slate-500">Digital Curator v1.0</p>
+</div>
+<button class="w-full py-2.5 px-4 bg-primary-container text-on-primary rounded-xl font-semibold flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Project
+        </button>
+<nav class="space-y-1">
+<div class="group flex items-center px-3 py-2 text-slate-400 hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined mr-3">history</span>
+<span class="text-sm">Recent Searches</span>
+</div>
+<div class="group flex items-center px-3 py-2 text-slate-400 hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined mr-3">saved_search</span>
+<span class="text-sm">Saved Queries</span>
+</div>
+<div class="group flex items-center px-3 py-2 bg-slate-900 text-sky-400 font-semibold rounded-lg translate-x-1 transition-transform">
+<span class="material-symbols-outlined mr-3">folder</span>
+<span class="text-sm">Project Alpha</span>
+</div>
+<div class="group flex items-center px-3 py-2 text-slate-400 hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined mr-3">folder_special</span>
+<span class="text-sm">Project Beta</span>
+</div>
+<div class="group flex items-center px-3 py-2 text-slate-400 hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined mr-3">archive</span>
+<span class="text-sm">Archive</span>
+</div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 pt-16 min-h-screen">
+<div class="max-w-6xl mx-auto p-8 space-y-10">
+<!-- Top Section: Search Slab -->
+<section class="space-y-6">
+<div class="text-center space-y-2 mb-8">
+<h1 class="text-3xl font-manrope font-extrabold tracking-tight text-on-surface">Literature Automation</h1>
+<p class="text-on-surface-variant max-w-lg mx-auto">Define your research scope and let the Digital Curator synthesize your bibliography.</p>
+</div>
+<div class="bg-surface-container-high rounded-2xl p-6 shadow-2xl border border-outline-variant/10">
+<div class="flex flex-col md:flex-row gap-4 items-end">
+<div class="flex-1 space-y-2 w-full">
+<label class="text-xs font-bold uppercase tracking-widest text-primary ml-1">Research Topic</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface focus:ring-2 focus:ring-primary/30 transition-all placeholder:text-outline/50" placeholder="e.g., Transformers in Medical Imaging 2024" type="text"/>
+</div>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold px-8 py-4 rounded-xl shadow-lg hover:brightness-110 transition-all active:scale-95 whitespace-nowrap">
+                            Run Automation
+                        </button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-outline-variant/10">
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase">Index</label>
+<select class="w-full bg-transparent border-none text-sm text-on-surface focus:ring-0 p-0 cursor-pointer hover:text-primary transition-colors">
+<option>SCI/SSCI</option>
+<option>Scopus</option>
+<option>All Indices</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase">Quartile</label>
+<select class="w-full bg-transparent border-none text-sm text-on-surface focus:ring-0 p-0 cursor-pointer hover:text-primary transition-colors">
+<option>Q1 Only</option>
+<option>Q1 &amp; Q2</option>
+<option>All</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase">Max Papers</label>
+<select class="w-full bg-transparent border-none text-sm text-on-surface focus:ring-0 p-0 cursor-pointer hover:text-primary transition-colors">
+<option>Default: 30</option>
+<option>50 Papers</option>
+<option>100 Papers</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold text-outline uppercase">Year Range</label>
+<select class="w-full bg-transparent border-none text-sm text-on-surface focus:ring-0 p-0 cursor-pointer hover:text-primary transition-colors">
+<option>2020 - 2024</option>
+<option>Last 10 Years</option>
+<option>Custom</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- Middle Section: Status & Results -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</div>
+<span class="text-sm font-medium text-primary tracking-wide">Scraping Scholar and CrossRef...</span>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full uppercase tracking-tighter">12 Found</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-tighter">Auto-Filtered</span>
+</div>
+</div>
+<!-- Bento-style Data Table Container -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden border border-outline-variant/5">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 text-[11px] font-bold text-outline uppercase tracking-widest">
+<th class="px-6 py-4 w-10"><input class="rounded-sm bg-surface-container border-outline-variant text-primary focus:ring-0" type="checkbox"/></th>
+<th class="px-6 py-4">Research Title</th>
+<th class="px-6 py-4">First Author</th>
+<th class="px-6 py-4">Journal Name</th>
+<th class="px-6 py-4 text-right">Quartile</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-5"><input checked="" class="rounded-sm bg-surface-container border-outline-variant text-primary focus:ring-0" type="checkbox"/></td>
+<td class="px-6 py-5 text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Attention is All You Need in Radiology</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Vaswani, A.</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant font-manrope italic">Nature Machine Intelligence</td>
+<td class="px-6 py-5 text-right"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded border border-primary/20">Q1</span></td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-5"><input checked="" class="rounded-sm bg-surface-container border-outline-variant text-primary focus:ring-0" type="checkbox"/></td>
+<td class="px-6 py-5 text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Generative AI for Longitudinal Patient Care</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Zhang, L.</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant font-manrope italic">The Lancet Digital Health</td>
+<td class="px-6 py-5 text-right"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded border border-primary/20">Q1</span></td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-5"><input class="rounded-sm bg-surface-container border-outline-variant text-primary focus:ring-0" type="checkbox"/></td>
+<td class="px-6 py-5 text-sm font-semibold text-on-surface group-hover:text-primary transition-colors">Synthetic Data in Medical Literature Review</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Müller, J.</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant font-manrope italic">IEEE Access</td>
+<td class="px-6 py-5 text-right"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold rounded border border-primary/20">Q1</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Section: Code Pane -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold uppercase tracking-widest text-outline">BibTeX Export Preview</h3>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+                            Copy to Clipboard
+                        </button>
+<button class="flex items-center gap-2 text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">file_download</span>
+                            Export .bib File
+                        </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 overflow-hidden">
+<div class="bg-surface-container-high px-4 py-2 flex items-center justify-between">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-red-500/20"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-yellow-500/20"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-green-500/20"></div>
+</div>
+<span class="text-[10px] font-mono text-outline">citations_project_alpha.bib</span>
+</div>
+<pre class="p-6 font-mono text-xs text-sky-400/80 leading-relaxed overflow-x-auto">@article{vaswani2024attention,
+  title={Attention is All You Need in Radiology},
+  author={Vaswani, Ashish and others},
+  journal={Nature Machine Intelligence},
+  volume={6},
+  number={1},
+  pages={12--34},
+  year={2024},
+  publisher={Nature Publishing Group}
+}
+
+@article{zhang2024generative,
+  title={Generative AI for Longitudinal Patient Care},
+  author={Zhang, Li and Chen, Wei},
+  journal={The Lancet Digital Health},
+  year={2024},
+  doi={10.1016/S2589-7500(24)00123-X}
+}</pre>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB Suppression - Not rendered on this task-focused dashboard -->
+<footer class="lg:pl-64 py-8 border-t border-outline-variant/5">
+<div class="max-w-6xl mx-auto px-8 flex justify-between items-center text-[10px] font-bold text-outline uppercase tracking-[0.2em]">
+<span>© 2024 The Scholarly Lens</span>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="hover:text-primary transition-colors" href="#">API Keys</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pywebview
+python-dotenv
+google-generativeai
+pyinstaller
+bibtexparser
+requests
+pandas
+jinja2
+aiofiles

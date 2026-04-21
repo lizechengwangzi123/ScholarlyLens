@@ -1,0 +1,6 @@
+I want to build a 自动搜索文献的工具,就是有一个题目
+   让AI自动把比较好的文章(SCI/SSCI Q1
+   journals)和主题相关的筛选出来,比如限定30篇文章
+   自动整理成overleaf的bib.ref(从google scholar上面提取他们的latex格式就是).
+   然后风格和样式我让Stitch定义了在这个folder的design.txt里面.你现在给我设计
+   整个程序到时候能便捷的本地使用就行（不会电脑的小白也可以点一下App就使用）
